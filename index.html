@@ -21,8 +21,6 @@
   .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500}
   .btn{display:inline-flex;align-items:center;gap:14px;background:var(--sand);color:#fff;padding:18px 30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s}
   .btn:hover{background:var(--sand-d)}
-  .btn-line{background:transparent;border:1px solid rgba(255,255,255,.55);padding:13px 24px}
-  .btn-line:hover{background:rgba(255,255,255,.1)}
   .arrow{width:18px;height:10px}
   :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
 
@@ -50,7 +48,7 @@
 
   /* ---------- SERVIÇOS ---------- */
   .services{padding:110px 0 100px;text-align:center}
-  .services h2,.gallery h2{font-size:clamp(34px,4vw,48px);margin-top:12px}
+  .services h2{font-size:clamp(34px,4vw,48px);margin-top:12px}
   .svc{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px}
   .svc>div{padding:10px 30px;border-left:1px solid var(--line)}
   .svc>div:first-child{border-left:0}
@@ -61,7 +59,7 @@
 
   /* ---------- SOBRE ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;min-height:640px;background:var(--nude)}
-  .about .pic{background:url("img/fachada-lateral.jpg") center/cover,linear-gradient(160deg,#e8bf9b,#cf9467)}
+  .about .pic{background:url("img/fachada.jpg") 12% center/cover,linear-gradient(160deg,#e8bf9b,#cf9467)}
   .about .txt{padding:100px 8%;display:flex;flex-direction:column;justify-content:center}
   .about h2{font-size:clamp(38px,4vw,54px);line-height:1.05;margin:14px 0 24px}
   .about p{color:var(--muted);max-width:30em}
@@ -70,40 +68,22 @@
   .creds div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
   .creds span{color:var(--muted)}
 
-  /* ---------- GALERIA ---------- */
-  .gallery{background:var(--dark);color:#fff;padding:90px 0 100px;text-align:center}
-  .gallery .kicker{color:#9a9a9a}
-  .gallery hr{width:40px;border:0;border-top:1px solid var(--sand);margin:18px auto 50px}
-  .pics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .pics div{aspect-ratio:3/3.6;border-radius:6px;background-size:cover;background-position:center;position:relative;overflow:hidden}
-  .pics div::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%)}
-  .pics span{z-index:1;position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-  .p1{background-image:url("img/fachada.jpg"),linear-gradient(160deg,#4a4a4a,#1c1c1c)}
-  .p2{background-image:url("img/entrada.jpg"),linear-gradient(160deg,#d9a77c,#a8714a)}
-  .p3{background-image:url("img/fachada-lateral.jpg"),linear-gradient(160deg,#3c3c3c,#151515)}
-  .p4{background-image:url("img/vista.jpg"),linear-gradient(160deg,#8c8c8c,#3a3a3a)}
+  /* ---------- O ESPAÇO ---------- */
+  .place{color:#fff;min-height:620px;display:flex;align-items:flex-end;padding:90px 0;
+    background:
+      linear-gradient(to top,rgba(13,13,13,.88) 0%,rgba(13,13,13,.35) 55%,rgba(13,13,13,.1) 100%),
+      url("img/vista.jpg") center/cover,var(--dark);}
+  .place .kicker{color:#e6d9cc}
+  .place h2{font-size:clamp(40px,5.4vw,68px);line-height:1.02;margin:14px 0 18px}
+  .place p:last-child{max-width:26em;opacity:.9}
 
   /* ---------- SALAS ---------- */
   .rent{padding:100px 0;text-align:center;background:var(--peach)}
   .rent .kicker,.rent p{color:#5b3d27}
-  .rent .btn{background:var(--dark)}
-  .rent .btn:hover{background:#333}
-  .rent .perks span::before{background:var(--dark)}
+  .rent .more{display:inline-block;border-bottom:1px solid var(--dark);padding-bottom:4px;font-weight:600}
+  .rent .more:hover{color:#5b3d27;border-color:#5b3d27}
   .rent h2{font-size:clamp(34px,4vw,48px);margin:12px 0 18px}
-  .rent p{color:var(--muted);max-width:34em;margin:0 auto 36px}
-  .perks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-bottom:44px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-  .perks span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sand);margin-right:12px;vertical-align:middle}
-
-  /* ---------- CTA FINAL ---------- */
-  .cta{position:relative;color:#fff;padding:110px 0;
-    background:
-      linear-gradient(90deg,rgba(13,13,13,.92) 0%,rgba(13,13,13,.7) 45%,rgba(13,13,13,.15) 100%),
-      url("img/vista.jpg") center/cover,
-      radial-gradient(ellipse at 80% 50%,#c9946a 0%,#5a3d28 35%,#0d0d0d 75%);}
-  .cta .mark{width:52px;height:52px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;margin-bottom:30px}
-  .cta .mark svg{width:24px;height:24px}
-  .cta h2{font-size:clamp(40px,5vw,62px);line-height:1.02}
-  .cta p{max-width:360px;margin:20px 0 36px;opacity:.85}
+  .rent p{max-width:34em;margin:0 auto 36px}
 
   /* ---------- CONTATO ---------- */
   .contact{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
@@ -112,6 +92,8 @@
   .contact dl{display:grid;gap:22px}
   .contact dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sand-d);font-weight:600}
   .contact dd{font-size:16px}
+  .phone{font-size:34px;line-height:1.2}
+  .phone:hover{color:var(--sand-d)}
   .map{min-height:460px;background:var(--nude)}
   .map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(.9)}
 
@@ -119,14 +101,13 @@
   footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   @media (max-width:960px){
-    nav ul,header .btn-line{display:none}
+    nav ul{display:none}
     .burger{display:block}
     nav.open ul{display:flex;flex-direction:column;position:absolute;top:100px;left:5%;right:5%;background:rgba(20,18,15,.96);padding:28px;gap:22px;z-index:9}
     .svc{grid-template-columns:1fr 1fr;row-gap:50px}
     .svc>div:nth-child(3){border-left:0}
     .about,.contact{grid-template-columns:1fr}
     .about .pic{min-height:420px}
-    .pics{grid-template-columns:1fr 1fr}
   }
   @media (max-width:560px){
     .svc{grid-template-columns:1fr}
@@ -154,14 +135,13 @@
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
-      <a class="btn btn-line" href="#contato">Agendar consulta</a>
       <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span></button>
     </header>
   </div>
   <div class="w hero-body">
     <h1 class="serif">Sorrisos com naturalidade e propósito</h1>
-    <p>Facetas, estética do sorriso e reabilitação oral com a Dra. Bethânia Luna, em Manaíra, João Pessoa. Seg a sex, 8h às 18h · Sáb, 8h às 13h.</p>
-    <div><a class="btn" href="#contato">Agendar consulta <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a></div>
+    <p>Odontologia estética com a Dra. Bethânia Luna, em Manaíra, João Pessoa.</p>
+    <div><a class="btn" href="https://wa.me/5583996960496?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta.">Agendar consulta <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a></div>
     <a class="scroll" href="#servicos"><i>↓</i>Conheça a clínica</a>
   </div>
 </section>
@@ -200,22 +180,15 @@
     <p>Em constante atualização, participa de congressos nacionais e internacionais, como o Greater New York Dental Meeting, para trazer o que há de mais atual para a clínica.</p>
     <div class="creds">
       <div><span>Registro</span>CRO-PB 6557</div>
-      <div><span>Áreas</span>Facetas · Estética · Reabilitação oral</div>
     </div>
   </div>
 </section>
 
-<section class="gallery" id="clinica">
+<section class="place" id="clinica">
   <div class="w">
     <p class="kicker">O espaço</p>
-    <h2 class="serif">Um lugar feito para acolher</h2>
-    <hr>
-    <div class="pics">
-      <div class="p1"><span>Fachada</span></div>
-      <div class="p2"><span>Entrada</span></div>
-      <div class="p3"><span>Jardim</span></div>
-      <div class="p4"><span>Pertinho da praia</span></div>
-    </div>
+    <h2 class="serif">Pertinho do mar,<br>feito para acolher</h2>
+    <p>Na Av. João Maurício, em Manaíra, João Pessoa.</p>
   </div>
 </section>
 
@@ -224,16 +197,7 @@
     <p class="kicker">Para profissionais da saúde</p>
     <h2 class="serif">Atenda em nossos consultórios</h2>
     <p>Alugamos salas para profissionais da saúde, em Manaíra, pertinho da praia. Fale com a gente para saber valores e horários disponíveis.</p>
-    <a class="btn" href="https://wa.me/5583996960496?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20aluguel%20de%20sala.">Consultar disponibilidade <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="w">
-    <div class="mark"><svg viewBox="0 0 40 40" color="#fff"><use href="#moon"/></svg></div>
-    <h2 class="serif">Seu sorriso,<br>nosso propósito.</h2>
-    <p>Naturalidade, estética e cuidado em um ambiente calmo e confortável.</p>
-    <a class="btn" href="https://wa.me/5583996960496">Agendar pelo WhatsApp <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a>
+    <a class="more" href="https://wa.me/5583996960496?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20aluguel%20de%20sala.">Saber mais sobre as salas</a>
   </div>
 </section>
 
@@ -243,7 +207,7 @@
     <h2 class="serif">Visite a clínica</h2>
     <dl>
       <div><dt>Endereço</dt><dd>Av. João Maurício, 1259 – Sala 001<br>Manaíra, João Pessoa – PB · 58038-100</dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5583996960496">(83) 99696-0496</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a class="phone serif" href="https://wa.me/5583996960496?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta.">(83) 99696-0496</a></dd></div>
       <div><dt>Horário</dt><dd>Segunda a sexta · 8h às 18h<br>Sábado · 8h às 13h</dd></div>
       <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/drabethanialunas/">@drabethanialunas</a> · <a href="https://www.instagram.com/clinicabethanialuna/">@clinicabethanialuna</a></dd></div>
     </dl>
