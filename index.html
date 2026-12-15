@@ -49,13 +49,37 @@
   /* ---------- SERVIÇOS ---------- */
   .services{padding:110px 0 100px;text-align:center}
   .services h2{font-size:clamp(34px,4vw,48px);margin-top:12px}
-  .svc{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px}
-  .svc>div{padding:10px 30px;border-left:1px solid var(--line)}
-  .svc>div:first-child{border-left:0}
-  .ring{width:76px;height:76px;border:1px solid #8c8378;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px}
-  .ring svg{width:34px;height:34px;stroke:#5c554c;fill:none;stroke-width:1.2}
-  .svc h3{font-size:24px;margin-bottom:8px}
-  .svc p{font-size:14px;color:var(--muted)}
+  .svc{max-width:920px;margin:54px auto 0;text-align:left;border-top:1px solid var(--line)}
+  .svc details{border-bottom:1px solid var(--line)}
+  .svc summary{display:flex;align-items:center;gap:22px;padding:20px 4px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .svc summary::-webkit-details-marker{display:none}
+  .ring{flex:none;width:60px;height:60px;border:1px solid #8c8378;border-radius:50%;display:grid;place-items:center;transition:.25s}
+  .ring svg{width:28px;height:28px;stroke:#5c554c;fill:none;stroke-width:1.2;transition:.25s}
+  details[open] .ring{background:var(--sand);border-color:var(--sand)}
+  details[open] .ring svg{stroke:#fff}
+  .name{flex:1}
+  .name b{display:block;font-size:27px;line-height:1.15}
+  .name small{font-size:13px;color:var(--muted)}
+  .plus{position:relative;width:16px;height:16px;flex:none}
+  .plus::before,.plus::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:var(--ink);transition:transform .25s}
+  .plus::after{transform:rotate(90deg)}
+  details[open] .plus::after{transform:rotate(0)}
+  .svc .open{padding:4px 4px 34px 86px;animation:abre .35s ease}
+  .svc .open p{color:var(--muted);max-width:36em}
+  @keyframes abre{from{opacity:0;transform:translateY(-6px)}}
+  .case:empty{display:none}
+  .case{margin-top:26px;max-width:560px}
+  .ba{--x:50%;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--nude)}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ba .antes{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+  .ba .alca{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:2}
+  .ba input:focus-visible~.alca{outline:2px solid var(--sand);outline-offset:3px}
+  .ba span.t{position:absolute;bottom:12px;background:rgba(13,13,13,.65);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:3px;pointer-events:none}
+  .case-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
+  .case-nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:3px;padding:9px 16px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
   /* ---------- SOBRE ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;min-height:640px;background:var(--nude)}
@@ -104,14 +128,14 @@
     nav ul{display:none}
     .burger{display:block}
     nav.open ul{display:flex;flex-direction:column;position:absolute;top:100px;left:5%;right:5%;background:rgba(20,18,15,.96);padding:28px;gap:22px;z-index:9}
-    .svc{grid-template-columns:1fr 1fr;row-gap:50px}
-    .svc>div:nth-child(3){border-left:0}
     .about,.contact{grid-template-columns:1fr}
     .about .pic{min-height:420px}
   }
   @media (max-width:560px){
-    .svc{grid-template-columns:1fr}
-    .svc>div{border-left:0}
+    .services{padding:80px 0 70px}
+    .svc summary{gap:16px}
+    .ring{width:52px;height:52px}
+    .svc .open{padding-left:4px}
   }
 </style>
 </head>
@@ -151,22 +175,22 @@
     <p class="kicker">Odontologia especializada</p>
     <h2 class="serif">Nossos Tratamentos</h2>
     <div class="svc">
-      <div>
-        <div class="ring"><svg viewBox="0 0 34 34"><path d="M11 6c-4 0-6 3-6 7 0 3 1 5 2 8l2 7c.4 1.4 2.4 1.3 2.6-.1L13 21c.3-1.6 1.6-2.5 4-2.5s3.7.9 4 2.5l1.4 6.9c.2 1.4 2.2 1.5 2.6.1l2-7c1-3 2-5 2-8 0-4-2-7-6-7-2.5 0-3.5 1.2-6 1.2S13.5 6 11 6z"/><path d="M25 4l.8 1.8L27.6 6.6l-1.8.8L25 9.2l-.8-1.8-1.8-.8 1.8-.8z"/></svg></div>
-        <h3 class="serif">Facetas</h3><p>Resina ou porcelana, com<br>resultado natural</p>
-      </div>
-      <div>
-        <div class="ring"><svg viewBox="0 0 34 34"><path d="M5 15c4 6 20 6 24 0"/><path d="M8 17c0 3 1 6 2 6M13 19v5M17 19.5v5M21 19v5M26 17c0 3-1 6-2 6"/><path d="M7 13c3-3 17-3 20 0"/></svg></div>
-        <h3 class="serif">Estética do Sorriso</h3><p>Harmonia, cor e forma<br>pensadas para você</p>
-      </div>
-      <div>
-        <div class="ring"><svg viewBox="0 0 34 34"><path d="M11 5c-3.5 0-5 2.5-5 6 0 2.5 1 4.5 2 7h18c1-2.5 2-4.5 2-7 0-3.5-1.5-6-5-6-2 0-3 1-6 1s-4-1-6-1z"/><path d="M13 18v3h8v-3M14 21l1 9h4l1-9M14.5 24h5M14.8 27h4.4"/></svg></div>
-        <h3 class="serif">Reabilitação Oral</h3><p>Devolvendo função<br>e confiança ao sorriso</p>
-      </div>
-      <div>
-        <div class="ring"><svg viewBox="0 0 34 34"><path d="M12 6c-4 0-6 3-6 7 0 3 1 5 2 8l2 7c.4 1.4 2.4 1.3 2.6-.1L14 21c.3-1.6 1.2-2.5 3-2.5s2.7.9 3 2.5l1.4 6.9c.2 1.4 2.2 1.5 2.6.1l2-7c1-3 2-5 2-8 0-4-2-7-6-7-2.5 0-3.5 1.2-5 1.2S14.5 6 12 6z"/></svg></div>
-        <h3 class="serif">Clínica Geral</h3><p>Avaliação, prevenção<br>e cuidado contínuo</p>
-      </div>
+      <details name="tratamento" open>
+        <summary><span class="ring"><svg viewBox="0 0 34 34"><path d="M11 6c-4 0-6 3-6 7 0 3 1 5 2 8l2 7c.4 1.4 2.4 1.3 2.6-.1L13 21c.3-1.6 1.6-2.5 4-2.5s3.7.9 4 2.5l1.4 6.9c.2 1.4 2.2 1.5 2.6.1l2-7c1-3 2-5 2-8 0-4-2-7-6-7-2.5 0-3.5 1.2-6 1.2S13.5 6 11 6z"/><path d="M25 4l.8 1.8L27.6 6.6l-1.8.8L25 9.2l-.8-1.8-1.8-.8 1.8-.8z"/></svg></span><span class="name"><b class="serif">Facetas</b><small>Resina ou porcelana</small></span><i class="plus" aria-hidden="true"></i></summary>
+        <div class="open"><p>Camadas finas aplicadas na frente dos dentes. Ajudam a corrigir cor, formato, pequenos espaços e desgastes, sempre com cuidado para o sorriso continuar parecendo o seu.</p><div class="case" data-caso="facetas"></div></div>
+      </details>
+      <details name="tratamento">
+        <summary><span class="ring"><svg viewBox="0 0 34 34"><path d="M5 15c4 6 20 6 24 0"/><path d="M8 17c0 3 1 6 2 6M13 19v5M17 19.5v5M21 19v5M26 17c0 3-1 6-2 6"/><path d="M7 13c3-3 17-3 20 0"/></svg></span><span class="name"><b class="serif">Estética do Sorriso</b><small>Harmonia, cor e forma</small></span><i class="plus" aria-hidden="true"></i></summary>
+        <div class="open"><p>Um olhar para o sorriso inteiro junto com o rosto. A cor, o formato e a proporção dos dentes são avaliados para definir o que realmente faz sentido no seu caso.</p><div class="case" data-caso="estetica"></div></div>
+      </details>
+      <details name="tratamento">
+        <summary><span class="ring"><svg viewBox="0 0 34 34"><path d="M11 5c-3.5 0-5 2.5-5 6 0 2.5 1 4.5 2 7h18c1-2.5 2-4.5 2-7 0-3.5-1.5-6-5-6-2 0-3 1-6 1s-4-1-6-1z"/><path d="M13 18v3h8v-3M14 21l1 9h4l1-9M14.5 24h5M14.8 27h4.4"/></svg></span><span class="name"><b class="serif">Reabilitação Oral</b><small>Função e confiança</small></span><i class="plus" aria-hidden="true"></i></summary>
+        <div class="open"><p>Para quem tem dentes perdidos, quebrados ou muito desgastados. O plano busca recuperar a mastigação, o conforto e a segurança para sorrir.</p><div class="case" data-caso="reabilitacao"></div></div>
+      </details>
+      <details name="tratamento">
+        <summary><span class="ring"><svg viewBox="0 0 34 34"><path d="M12 6c-4 0-6 3-6 7 0 3 1 5 2 8l2 7c.4 1.4 2.4 1.3 2.6-.1L14 21c.3-1.6 1.2-2.5 3-2.5s2.7.9 3 2.5l1.4 6.9c.2 1.4 2.2 1.5 2.6.1l2-7c1-3 2-5 2-8 0-4-2-7-6-7-2.5 0-3.5 1.2-5 1.2S14.5 6 12 6z"/></svg></span><span class="name"><b class="serif">Clínica Geral</b><small>Avaliação e prevenção</small></span><i class="plus" aria-hidden="true"></i></summary>
+        <div class="open"><p>O ponto de partida do cuidado. Na consulta, a saúde dos dentes e da gengiva é avaliada e você entende o que precisa ser feito e em que ordem.</p><div class="case" data-caso="clinica-geral"></div></div>
+      </details>
     </div>
   </div>
 </section>
@@ -227,6 +251,26 @@
 <script>
   document.getElementById('ano').textContent=new Date().getFullYear();
   document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+  // Casos: coloque as fotos em img/casos e acrescente uma linha por caso.
+  // Exemplo: 'facetas':[{antes:'img/casos/facetas-1-antes.jpg',depois:'img/casos/facetas-1-depois.jpg'}]
+  const CASOS={'facetas':[],'estetica':[],'reabilitacao':[],'clinica-geral':[]};
+  document.querySelectorAll('.case').forEach(el=>{
+    const lista=CASOS[el.dataset.caso]||[]; if(!lista.length) return;
+    const nome=el.closest('details').querySelector('b').textContent; let n=0;
+    el.innerHTML='<div class="ba"><img class="depois" loading="lazy"><img class="antes" loading="lazy"><span class="t" style="left:12px">Antes</span><span class="t" style="right:12px">Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"><span class="alca"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#2a2622"><path d="M6 1L1 6l5 5M14 1l5 5-5 5"/></svg></span></div>'+(lista.length>1?'<div class="case-nav"><button type="button">Anterior</button><span aria-live="polite"></span><button type="button">Próximo</button></div>':'');
+    const ba=el.querySelector('.ba'),r=el.querySelector('input');
+    const mostra=()=>{const c=lista[n];
+      for(const t of ['antes','depois']){const i=el.querySelector('.'+t);i.src=c[t];i.alt=nome+', '+t+' do tratamento';}
+      r.value=50;ba.style.setProperty('--x','50%');
+      const s=el.querySelector('.case-nav span'); if(s) s.textContent='Caso '+(n+1)+' de '+lista.length;};
+    r.oninput=()=>ba.style.setProperty('--x',r.value+'%');
+    const b=el.querySelectorAll('button');
+    if(b.length){b[0].onclick=()=>{n=(n+lista.length-1)%lista.length;mostra()};b[1].onclick=()=>{n=(n+1)%lista.length;mostra()};}
+    mostra();
+  });
+  document.querySelectorAll('.svc details').forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.open) document.querySelectorAll('.svc details[open]').forEach(o=>{if(o!==d)o.open=false});
+  }));
 </script>
 </body>
 </html>
