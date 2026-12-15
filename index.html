@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Bethânia Luna | Odontologia Especializada em João Pessoa</title>
+<meta name="description" content="Clínica Bethânia Luna: facetas, estética do sorriso e reabilitação oral em Manaíra, João Pessoa – PB. Dra. Bethânia Luna, CRO-PB 6557.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#0d0d0d; --dark2:#161616; --cream:#f7f3ee; --sand:#c9946a;
+    --sand-d:#ad7a52; --peach:#e3b48d; --nude:#efe2d6; --ink:#2a2622; --muted:#6f685f; --line:rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:15px;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .w{width:min(1180px,90%);margin:auto}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+  .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .btn{display:inline-flex;align-items:center;gap:14px;background:var(--sand);color:#fff;padding:18px 30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s}
+  .btn:hover{background:var(--sand-d)}
+  .btn-line{background:transparent;border:1px solid rgba(255,255,255,.55);padding:13px 24px}
+  .btn-line:hover{background:rgba(255,255,255,.1)}
+  .arrow{width:18px;height:10px}
+  :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;color:#fff;display:flex;flex-direction:column;
+    background:
+      linear-gradient(90deg,rgba(13,13,13,.88) 0%,rgba(13,13,13,.55) 45%,rgba(13,13,13,.1) 100%),
+      url("img/entrada.jpg") center 35%/cover,
+      radial-gradient(ellipse at 75% 40%,#5a4230 0%,#231a14 45%,#0d0d0d 100%);}
+  header{display:flex;align-items:center;justify-content:space-between;padding:34px 0}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo svg{width:40px;height:40px}
+  .logo b{display:block;font-family:Allura,cursive;font-weight:400;font-size:34px;line-height:1;letter-spacing:0}
+  .logo small{display:block;font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
+  nav ul{list-style:none;display:flex;gap:38px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+  nav ul a{opacity:.9}
+  nav ul a:hover{opacity:1;color:var(--sand)}
+  .burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+  .burger span{display:block;width:26px;height:1px;background:#fff;margin:6px 0}
+  .hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0 60px}
+  .hero h1{font-size:clamp(52px,8vw,108px);line-height:.95;max-width:12ch}
+  .hero p{font-size:17px;max-width:420px;margin:30px 0 40px;opacity:.9}
+  .scroll{display:flex;align-items:center;gap:16px;margin-top:60px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+  .scroll i{width:42px;height:42px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-style:normal}
+
+  /* ---------- SERVIÇOS ---------- */
+  .services{padding:110px 0 100px;text-align:center}
+  .services h2,.gallery h2{font-size:clamp(34px,4vw,48px);margin-top:12px}
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px}
+  .svc>div{padding:10px 30px;border-left:1px solid var(--line)}
+  .svc>div:first-child{border-left:0}
+  .ring{width:76px;height:76px;border:1px solid #8c8378;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px}
+  .ring svg{width:34px;height:34px;stroke:#5c554c;fill:none;stroke-width:1.2}
+  .svc h3{font-size:24px;margin-bottom:8px}
+  .svc p{font-size:14px;color:var(--muted)}
+
+  /* ---------- SOBRE ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;min-height:640px;background:var(--nude)}
+  .about .pic{background:url("img/fachada-lateral.jpg") center/cover,linear-gradient(160deg,#e8bf9b,#cf9467)}
+  .about .txt{padding:100px 8%;display:flex;flex-direction:column;justify-content:center}
+  .about h2{font-size:clamp(38px,4vw,54px);line-height:1.05;margin:14px 0 24px}
+  .about p{color:var(--muted);max-width:30em}
+  .about p+p{margin-top:14px}
+  .creds{margin-top:34px;border-top:1px solid var(--line)}
+  .creds div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .creds span{color:var(--muted)}
+
+  /* ---------- GALERIA ---------- */
+  .gallery{background:var(--dark);color:#fff;padding:90px 0 100px;text-align:center}
+  .gallery .kicker{color:#9a9a9a}
+  .gallery hr{width:40px;border:0;border-top:1px solid var(--sand);margin:18px auto 50px}
+  .pics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .pics div{aspect-ratio:3/3.6;border-radius:6px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .pics div::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%)}
+  .pics span{z-index:1;position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+  .p1{background-image:url("img/fachada.jpg"),linear-gradient(160deg,#4a4a4a,#1c1c1c)}
+  .p2{background-image:url("img/entrada.jpg"),linear-gradient(160deg,#d9a77c,#a8714a)}
+  .p3{background-image:url("img/fachada-lateral.jpg"),linear-gradient(160deg,#3c3c3c,#151515)}
+  .p4{background-image:url("img/vista.jpg"),linear-gradient(160deg,#8c8c8c,#3a3a3a)}
+
+  /* ---------- SALAS ---------- */
+  .rent{padding:100px 0;text-align:center;background:var(--peach)}
+  .rent .kicker,.rent p{color:#5b3d27}
+  .rent .btn{background:var(--dark)}
+  .rent .btn:hover{background:#333}
+  .rent .perks span::before{background:var(--dark)}
+  .rent h2{font-size:clamp(34px,4vw,48px);margin:12px 0 18px}
+  .rent p{color:var(--muted);max-width:34em;margin:0 auto 36px}
+  .perks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-bottom:44px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+  .perks span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sand);margin-right:12px;vertical-align:middle}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta{position:relative;color:#fff;padding:110px 0;
+    background:
+      linear-gradient(90deg,rgba(13,13,13,.92) 0%,rgba(13,13,13,.7) 45%,rgba(13,13,13,.15) 100%),
+      url("img/vista.jpg") center/cover,
+      radial-gradient(ellipse at 80% 50%,#c9946a 0%,#5a3d28 35%,#0d0d0d 75%);}
+  .cta .mark{width:52px;height:52px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;margin-bottom:30px}
+  .cta .mark svg{width:24px;height:24px}
+  .cta h2{font-size:clamp(40px,5vw,62px);line-height:1.02}
+  .cta p{max-width:360px;margin:20px 0 36px;opacity:.85}
+
+  /* ---------- CONTATO ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
+  .contact .info{padding:90px 8%}
+  .contact h2{font-size:clamp(34px,4vw,46px);margin:12px 0 30px}
+  .contact dl{display:grid;gap:22px}
+  .contact dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sand-d);font-weight:600}
+  .contact dd{font-size:16px}
+  .map{min-height:460px;background:var(--nude)}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(.9)}
+
+  footer{background:var(--dark);color:#8a8a8a;font-size:12px;padding:30px 0;letter-spacing:.06em}
+  footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:960px){
+    nav ul,header .btn-line{display:none}
+    .burger{display:block}
+    nav.open ul{display:flex;flex-direction:column;position:absolute;top:100px;left:5%;right:5%;background:rgba(20,18,15,.96);padding:28px;gap:22px;z-index:9}
+    .svc{grid-template-columns:1fr 1fr;row-gap:50px}
+    .svc>div:nth-child(3){border-left:0}
+    .about,.contact{grid-template-columns:1fr}
+    .about .pic{min-height:420px}
+    .pics{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .svc{grid-template-columns:1fr}
+    .svc>div{border-left:0}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="moon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 22c6-4.5 16-6 29-2.5M7 26.5c7-3.5 15-4.2 25-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<section class="hero" id="inicio">
+  <div class="w">
+    <header>
+      <a class="logo" href="#inicio"><svg><use href="#moon"/></svg><span><b>Bethânia Luna</b><small>Odontologia Estética</small></span></a>
+      <nav id="nav">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">A Doutora</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#clinica">A Clínica</a></li>
+          <li><a href="#salas">Salas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-line" href="#contato">Agendar consulta</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span></button>
+    </header>
+  </div>
+  <div class="w hero-body">
+    <h1 class="serif">Sorrisos com naturalidade e propósito</h1>
+    <p>Facetas, estética do sorriso e reabilitação oral com a Dra. Bethânia Luna, em Manaíra, João Pessoa. Seg a sex, 8h às 18h · Sáb, 8h às 13h.</p>
+    <div><a class="btn" href="#contato">Agendar consulta <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a></div>
+    <a class="scroll" href="#servicos"><i>↓</i>Conheça a clínica</a>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="w">
+    <p class="kicker">Odontologia especializada</p>
+    <h2 class="serif">Nossos Tratamentos</h2>
+    <div class="svc">
+      <div>
+        <div class="ring"><svg viewBox="0 0 34 34"><path d="M11 6c-4 0-6 3-6 7 0 3 1 5 2 8l2 7c.4 1.4 2.4 1.3 2.6-.1L13 21c.3-1.6 1.6-2.5 4-2.5s3.7.9 4 2.5l1.4 6.9c.2 1.4 2.2 1.5 2.6.1l2-7c1-3 2-5 2-8 0-4-2-7-6-7-2.5 0-3.5 1.2-6 1.2S13.5 6 11 6z"/><path d="M25 4l.8 1.8L27.6 6.6l-1.8.8L25 9.2l-.8-1.8-1.8-.8 1.8-.8z"/></svg></div>
+        <h3 class="serif">Facetas</h3><p>Resina ou porcelana, com<br>resultado natural</p>
+      </div>
+      <div>
+        <div class="ring"><svg viewBox="0 0 34 34"><path d="M5 15c4 6 20 6 24 0"/><path d="M8 17c0 3 1 6 2 6M13 19v5M17 19.5v5M21 19v5M26 17c0 3-1 6-2 6"/><path d="M7 13c3-3 17-3 20 0"/></svg></div>
+        <h3 class="serif">Estética do Sorriso</h3><p>Harmonia, cor e forma<br>pensadas para você</p>
+      </div>
+      <div>
+        <div class="ring"><svg viewBox="0 0 34 34"><path d="M11 5c-3.5 0-5 2.5-5 6 0 2.5 1 4.5 2 7h18c1-2.5 2-4.5 2-7 0-3.5-1.5-6-5-6-2 0-3 1-6 1s-4-1-6-1z"/><path d="M13 18v3h8v-3M14 21l1 9h4l1-9M14.5 24h5M14.8 27h4.4"/></svg></div>
+        <h3 class="serif">Reabilitação Oral</h3><p>Devolvendo função<br>e confiança ao sorriso</p>
+      </div>
+      <div>
+        <div class="ring"><svg viewBox="0 0 34 34"><path d="M12 6c-4 0-6 3-6 7 0 3 1 5 2 8l2 7c.4 1.4 2.4 1.3 2.6-.1L14 21c.3-1.6 1.2-2.5 3-2.5s2.7.9 3 2.5l1.4 6.9c.2 1.4 2.2 1.5 2.6.1l2-7c1-3 2-5 2-8 0-4-2-7-6-7-2.5 0-3.5 1.2-5 1.2S14.5 6 12 6z"/></svg></div>
+        <h3 class="serif">Clínica Geral</h3><p>Avaliação, prevenção<br>e cuidado contínuo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="pic" role="img" aria-label="Fachada da Clínica Bethânia Luna"></div>
+  <div class="txt">
+    <p class="kicker">A Doutora</p>
+    <h2 class="serif">Dra. Bethânia Luna</h2>
+    <p>Cirurgiã-dentista dedicada à odontologia estética, a Dra. Bethânia Luna trabalha para transformar sorrisos sem perder a naturalidade. Cada caso é planejado de forma individual, respeitando o rosto, a personalidade e o desejo de cada paciente.</p>
+    <p>Em constante atualização, participa de congressos nacionais e internacionais, como o Greater New York Dental Meeting, para trazer o que há de mais atual para a clínica.</p>
+    <div class="creds">
+      <div><span>Registro</span>CRO-PB 6557</div>
+      <div><span>Áreas</span>Facetas · Estética · Reabilitação oral</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="clinica">
+  <div class="w">
+    <p class="kicker">O espaço</p>
+    <h2 class="serif">Um lugar feito para acolher</h2>
+    <hr>
+    <div class="pics">
+      <div class="p1"><span>Fachada</span></div>
+      <div class="p2"><span>Entrada</span></div>
+      <div class="p3"><span>Jardim</span></div>
+      <div class="p4"><span>Pertinho da praia</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rent" id="salas">
+  <div class="w">
+    <p class="kicker">Para profissionais da saúde</p>
+    <h2 class="serif">Atenda em nossos consultórios</h2>
+    <p>Alugamos salas para profissionais da saúde, em Manaíra, pertinho da praia. Fale com a gente para saber valores e horários disponíveis.</p>
+    <a class="btn" href="https://wa.me/5583996960496?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20aluguel%20de%20sala.">Consultar disponibilidade <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="w">
+    <div class="mark"><svg viewBox="0 0 40 40" color="#fff"><use href="#moon"/></svg></div>
+    <h2 class="serif">Seu sorriso,<br>nosso propósito.</h2>
+    <p>Naturalidade, estética e cuidado em um ambiente calmo e confortável.</p>
+    <a class="btn" href="https://wa.me/5583996960496">Agendar pelo WhatsApp <svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="info">
+    <p class="kicker">Contato</p>
+    <h2 class="serif">Visite a clínica</h2>
+    <dl>
+      <div><dt>Endereço</dt><dd>Av. João Maurício, 1259 – Sala 001<br>Manaíra, João Pessoa – PB · 58038-100</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5583996960496">(83) 99696-0496</a></dd></div>
+      <div><dt>Horário</dt><dd>Segunda a sexta · 8h às 18h<br>Sábado · 8h às 13h</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/drabethanialunas/">@drabethanialunas</a> · <a href="https://www.instagram.com/clinicabethanialuna/">@clinicabethanialuna</a></dd></div>
+    </dl>
+  </div>
+  <div class="map">
+    <iframe title="Mapa da Clínica Bethânia Luna" loading="lazy" src="https://www.google.com/maps?q=Av.+Jo%C3%A3o+Maur%C3%ADcio,+1259+-+Mana%C3%ADra,+Jo%C3%A3o+Pessoa+-+PB&output=embed"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span>Dra. Bethânia Luna · Responsável técnica · CRO-PB 6557</span>
+    <span>© <span id="ano"></span> Todos os direitos reservados</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('ano').textContent=new Date().getFullYear();
+  document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+</script>
+</body>
+</html>
